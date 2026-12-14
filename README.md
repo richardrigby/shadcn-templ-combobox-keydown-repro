@@ -9,6 +9,14 @@ Cause: `components/baseui/use_list_navigation.js` line 371 reads
 extensions dispatch a `keydown` that is a plain `Event`, not a `KeyboardEvent`,
 so `event.key` is `undefined`.
 
+## Branch `fixed`
+
+This branch has the fix of https://github.com/axadrn/shadcn-templ/pull/670.
+`components/baseui/use_list_navigation.js` and
+`components/baseui/use_typeahead.js` are the files of that pull request
+(commit `4243c4ef`). Press the button: the page keeps the text "No error yet."
+The branch `main` has the unmodified files and shows the error.
+
 Versions: `github.com/axadrn/shadcn-templ/v2` v2.0.2, `github.com/a-h/templ`
 v0.3.1118, Go 1.26 or later.
 
@@ -34,4 +42,4 @@ committed, so neither `go tool templ generate` nor a Tailwind build is needed.
 ## Files
 
 - `pages/home.templ`: the page, one `combobox.Combobox` and one `button.Button`.
-- `components/`: unmodified upstream files from `shadcn-templ init --template templ`.
+- `components/`: upstream files from `shadcn-templ init --template templ`, with the two fixed files above.
