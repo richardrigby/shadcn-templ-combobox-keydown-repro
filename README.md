@@ -28,8 +28,8 @@ The button runs this code on the input:
 document.getElementById("framework").dispatchEvent(new Event("keydown", { bubbles: true }));
 ```
 
-The generated `*_templ.go` files are committed, so `go tool templ generate` is
-not needed. No Tailwind build is needed: the page has no styles on purpose.
+The generated `*_templ.go` files and the built `assets/css/output.css` are
+committed, so neither `go tool templ generate` nor a Tailwind build is needed.
 
 ## Files
 
