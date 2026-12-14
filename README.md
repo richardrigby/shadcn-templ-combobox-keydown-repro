@@ -33,5 +33,5 @@ committed, so neither `go tool templ generate` nor a Tailwind build is needed.
 
 ## Files
 
-- `pages/home.templ`: the page, one `combobox.Combobox` and the button.
+- `pages/home.templ`: the page, one `combobox.Combobox` and one `button.Button`.
 - `components/`: unmodified upstream files from `shadcn-templ init --template templ`.

@@ -10,6 +10,7 @@ import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
 import (
+	"github.com/richardrigby/shadcn-templ-combobox-keydown-repro/components/button"
 	"github.com/richardrigby/shadcn-templ-combobox-keydown-repro/components/combobox"
 	"github.com/richardrigby/shadcn-templ-combobox-keydown-repro/layouts"
 )
@@ -43,7 +44,7 @@ func Home() templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<main style=\"max-width: 32rem; margin: 2rem auto; font-family: sans-serif\"><h1>Combobox: keydown without a key</h1>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<main class=\"mx-auto flex max-w-lg flex-col gap-4 p-8\"><h1 class=\"text-lg font-semibold\">Combobox: keydown without a key</h1>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -171,7 +172,33 @@ func Home() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<p><button type=\"button\" id=\"dispatch\">Dispatch keydown without key</button></p><pre id=\"result\">No error yet.</pre><script>\n\t\t\t\twindow.addEventListener(\"error\", (e) => {\n\t\t\t\t\tdocument.getElementById(\"result\").textContent = String(e.error || e.message);\n\t\t\t\t});\n\t\t\t\tdocument.getElementById(\"dispatch\").addEventListener(\"click\", () => {\n\t\t\t\t\tdocument.getElementById(\"framework\").dispatchEvent(new Event(\"keydown\", { bubbles: true }));\n\t\t\t\t});\n\t\t\t</script></main>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<div>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Var9 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+				templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+				templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+				if !templ_7745c5c3_IsBuffer {
+					defer func() {
+						templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+						if templ_7745c5c3_Err == nil {
+							templ_7745c5c3_Err = templ_7745c5c3_BufErr
+						}
+					}()
+				}
+				ctx = templ.InitializeContext(ctx)
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "Dispatch keydown without key")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				return nil
+			})
+			templ_7745c5c3_Err = button.Button(button.Props{ID: "dispatch"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var9), templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</div><pre id=\"result\" class=\"rounded-lg border bg-muted p-3 text-sm whitespace-pre-wrap\">No error yet.</pre><script>\n\t\t\t\twindow.addEventListener(\"error\", (e) => {\n\t\t\t\t\tdocument.getElementById(\"result\").textContent = String(e.error || e.message);\n\t\t\t\t});\n\t\t\t\tdocument.getElementById(\"dispatch\").addEventListener(\"click\", () => {\n\t\t\t\t\tdocument.getElementById(\"framework\").dispatchEvent(new Event(\"keydown\", { bubbles: true }));\n\t\t\t\t});\n\t\t\t</script></main>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

@@ -1,14 +1,15 @@
 package pages
 
 import (
+	"github.com/richardrigby/shadcn-templ-combobox-keydown-repro/components/button"
 	"github.com/richardrigby/shadcn-templ-combobox-keydown-repro/components/combobox"
 	"github.com/richardrigby/shadcn-templ-combobox-keydown-repro/layouts"
 )
 
 templ Home() {
 	@layouts.Base("combobox keydown without key") {
-		<main style="max-width: 32rem; margin: 2rem auto; font-family: sans-serif">
-			<h1>Combobox: keydown without a key</h1>
+		<main class="mx-auto flex max-w-lg flex-col gap-4 p-8">
+			<h1 class="text-lg font-semibold">Combobox: keydown without a key</h1>
 			@combobox.Combobox() {
 				@combobox.Input(combobox.InputProps{ID: "framework", Placeholder: "Select a framework"})
 				@combobox.Content() {
@@ -25,10 +26,12 @@ templ Home() {
 					}
 				}
 			}
-			<p>
-				<button type="button" id="dispatch">Dispatch keydown without key</button>
-			</p>
-			<pre id="result">No error yet.</pre>
+			<div>
+				@button.Button(button.Props{ID: "dispatch"}) {
+					Dispatch keydown without key
+				}
+			</div>
+			<pre id="result" class="rounded-lg border bg-muted p-3 text-sm whitespace-pre-wrap">No error yet.</pre>
 			<script>
 				window.addEventListener("error", (e) => {
 					document.getElementById("result").textContent = String(e.error || e.message);
