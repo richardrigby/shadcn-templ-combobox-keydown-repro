@@ -1,0 +1,42 @@
+package pages
+
+import (
+	"github.com/richardrigby/shadcn-templ-combobox-keydown-repro/components/combobox"
+	"github.com/richardrigby/shadcn-templ-combobox-keydown-repro/layouts"
+)
+
+templ Home() {
+	@layouts.Base("combobox keydown without key") {
+		<main style="max-width: 32rem; margin: 2rem auto; font-family: sans-serif">
+			<h1>Combobox: keydown without a key</h1>
+			@combobox.Combobox() {
+				@combobox.Input(combobox.InputProps{ID: "framework", Placeholder: "Select a framework"})
+				@combobox.Content() {
+					@combobox.Empty() {
+						No frameworks found.
+					}
+					@combobox.List() {
+						@combobox.Item(combobox.ItemProps{Value: "templ"}) {
+							templ
+						}
+						@combobox.Item(combobox.ItemProps{Value: "htmx"}) {
+							htmx
+						}
+					}
+				}
+			}
+			<p>
+				<button type="button" id="dispatch">Dispatch keydown without key</button>
+			</p>
+			<pre id="result">No error yet.</pre>
+			<script>
+				window.addEventListener("error", (e) => {
+					document.getElementById("result").textContent = String(e.error || e.message);
+				});
+				document.getElementById("dispatch").addEventListener("click", () => {
+					document.getElementById("framework").dispatchEvent(new Event("keydown", { bubbles: true }));
+				});
+			</script>
+		</main>
+	}
+}
